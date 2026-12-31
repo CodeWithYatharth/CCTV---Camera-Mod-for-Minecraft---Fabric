@@ -1,0 +1,21 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mc: ['26.3', '26.4.1']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '25'}
+      - uses: gradle/actions/setup-gradle@v4
+        with: {gradle-version: '9.8.0'}
+      - name: Build
+        run: |
+          API=$(curl -fsSL https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml | grep -o "<version>[^<]*+${{ matrix.mc }}</version>" | tail -1 | sed 's/<[^>]*>//g')
+          gradle build -Pmc=${{ matrix.mc }} -Papi=$API
+      - uses: actions/upload-artifact@v4
+        with: {name: 'CCTV-fabric-${{ matrix.mc }}', path: build/libs/*.jar}
