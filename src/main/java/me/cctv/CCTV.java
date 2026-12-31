@@ -36,7 +36,7 @@ import java.nio.file.*;
 import java.util.*;
 
 public class CCTV implements ModInitializer {
-    // "c:pos" -> "yaw@pitch", "m:pos" -> "pos;pos;..."
+   
     private final Properties links = new Properties();
     private final Map<UUID, String> linking = new HashMap<>();
     private final List<Runnable> nextTick = new ArrayList<>();
@@ -88,7 +88,7 @@ public class CCTV implements ModInitializer {
                 say(p, "Camera connected! Total: " + cams.size());
                 return InteractionResult.SUCCESS;
             }
-            // Camera ya Monitor item lagaya gaya
+            
             ItemStack held = p.getItemInHand(hand);
             String name = held.getHoverName().getString();
             boolean cam = held.is(Items.OBSERVER) && name.equals("CCTV Camera");
@@ -120,7 +120,7 @@ public class CCTV implements ModInitializer {
             return false;
         });
 
-        // Character par hit hua to player camera se bahar aa jayega
+        
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
             for (Session v : new ArrayList<>(sessions.values()))
                 if (entity.entityTags().contains(tag(v.player))) {
@@ -138,7 +138,7 @@ public class CCTV implements ModInitializer {
                 s.ticks++;
                 if (s.ticks == 10) s.player.setCamera(s.eye);
                 if (s.ticks <= 10) continue;
-                if (s.player.getCamera() != s.eye) { stop(s.player); continue; } // Shift dabaya
+                if (s.player.getCamera() != s.eye) { stop(s.player); continue; } 
                 var in = s.player.getLastClientInput();
                 float yaw = s.eye.getYRot() + (in.right() ? 3 : 0) - (in.left() ? 3 : 0);
                 float pitch = s.eye.getXRot() + (in.backward() ? 2 : 0) - (in.forward() ? 2 : 0);
