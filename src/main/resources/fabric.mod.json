@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "cctv",
+  "version": "1.0",
+  "name": "CCTV Camera",
+  "environment": "*",
+  "entrypoints": { "main": ["me.cctv.CCTV"] },
+  "depends": { "fabricloader": ">=0.20.0", "fabric-api": "*", "minecraft": "~${mc}", "java": ">=25" }
+}
