@@ -53,9 +53,12 @@ public class CCTV implements ModInitializer {
         ServerPlayConnectionEvents.DISCONNECT.register((h, s) -> { linking.remove(h.getPlayer().getUUID()); stop(h.getPlayer()); });
 
         CommandRegistrationCallback.EVENT.register((d, access, env) -> d.register(Commands.literal("cctv")
-            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
             .executes(c -> {
                 ServerPlayer p = c.getSource().getPlayerOrException();
+                if (!c.getSource().getServer().getPlayerList().isOp(p.nameAndId())) {
+                    say(p, "Sirf OP ye command use kar sakta hai");
+                    return 0;
+                }
                 give(p, new ItemStack(Items.OBSERVER, 8), "CCTV Camera");
                 give(p, new ItemStack(Items.LODESTONE), "CCTV Monitor");
                 return 1;
@@ -223,7 +226,6 @@ public class CCTV implements ModInitializer {
         s.eye.setPos(x, y - s.eye.getEyeHeight(), z);
         s.eye.setInvisible(true);
         s.eye.setNoGravity(true);
-        s.eye.setInvulnerable(true);
         turn(s.eye, yaw, pitch);
         level.addFreshEntity(s.eye);
         sessions.put(p.getUUID(), s);
